@@ -38,17 +38,15 @@ bool BaseCommand::Execute() {
         std::cerr << "Failed to execute instruction" << std::endl;
         return false;
     }
-    if (this->read_back_) {
-        std::this_thread::sleep_for(std::chrono::milliseconds(this->timeout_));
-        this->message_back_ = std::vector<unsigned char>(this->interrupt_size_, 0);
-        if (this->endpoint_in_ == -1) {
-            std::cerr << "In endpoint not set" << std::endl;
-            return false;
-        }
-        if (!this->GetWrapper()->SendInterrupt(this->endpoint_in_, this->message_back_)) {
-            std::cerr << "Failed to read from input endpoint" << std::endl;
-            return false;
-        }
+    std::this_thread::sleep_for(std::chrono::milliseconds(this->timeout_));
+    this->message_back_ = std::vector<unsigned char>(this->interrupt_size_, 0);
+    if (this->endpoint_in_ == -1) {
+        std::cerr << "In endpoint not set" << std::endl;
+        return false;
+    }
+    if (!this->GetWrapper()->SendInterrupt(this->endpoint_in_, this->message_back_)) {
+        std::cerr << "Failed to read from input endpoint" << std::endl;
+        return false;
     }
     if (callback_) {
         callback_();
@@ -58,7 +56,6 @@ bool BaseCommand::Execute() {
     }
     return true;
 }
-void BaseCommand::ShouldReadBack(bool read_back) { this->read_back_ = read_back; }
 void BaseCommand::SetEndpointOut(int endpoint_out) { this->endpoint_out_ = endpoint_out; }
 void BaseCommand::SetEndpointIn(int endpoint_input) { this->endpoint_in_ = endpoint_input; }
 void BaseCommand::SetInterruptSize(int size) { this->interrupt_size_ = size; }

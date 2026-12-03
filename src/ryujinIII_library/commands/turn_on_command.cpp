@@ -5,7 +5,6 @@ TurnOnCommand::TurnOnCommand(std::shared_ptr<LibUsbWrapperBase> wrapper) : BaseC
     this->SetInstruction(this->kTurnOn);
     this->SetEndpointOut(RyujinConstants::kHidDeviceOut);
     this->SetEndpointIn(RyujinConstants::kHidDeviceIn);
-    this->ShouldReadBack(true);
 }
 
 std::string TurnOnCommand::GetClassName() const { return "TurnOnCommand"; }

@@ -9,7 +9,6 @@ StartUploadCommand::StartUploadCommand(std::shared_ptr<LibUsbWrapperBase> wrappe
     this->SetEndpointIn(RyujinConstants::kHidDeviceIn);
     this->SetEndpointOut(RyujinConstants::kHidDeviceOut);
     this->SetTimeout(20);
-    this->ShouldReadBack(true);
     this->SetValidationMessage(this->kValidateResponse);
 }
 

@@ -3,6 +3,5 @@ EndInstructionCommand::EndInstructionCommand(std::shared_ptr<LibUsbWrapperBase> 
     this->SetEndpointIn(RyujinConstants::kHidDeviceIn);
     this->SetEndpointOut(RyujinConstants::kHidDeviceOut);
     this->SetInstruction(this->kInstruction);
-    this->ShouldReadBack(true);
 }
 std::string EndInstructionCommand::GetClassName() const { return "EndInstructionCommand"; }

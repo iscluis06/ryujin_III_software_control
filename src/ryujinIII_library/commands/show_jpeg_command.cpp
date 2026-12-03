@@ -7,6 +7,5 @@ ShowJpegCommand::ShowJpegCommand(std::shared_ptr<LibUsbWrapperBase> base, int in
     this->SetEndpointIn(RyujinConstants::kHidDeviceIn);
     this->SetEndpointOut(RyujinConstants::kHidDeviceOut);
     this->SetInstruction(buffer);
-    this->ShouldReadBack(true);
 }
 std::string ShowJpegCommand::GetClassName() const { return "ShowJpegCommand"; }

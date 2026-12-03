@@ -8,7 +8,6 @@ HardwareMonitorLineCommand::HardwareMonitorLineCommand(std::shared_ptr<LibUsbWra
     this->base_ = base;
     this->SetEndpointIn(RyujinConstants::kHidDeviceIn);
     this->SetEndpointOut(RyujinConstants::kHidDeviceOut);
-    this->ShouldReadBack(true);
 }
 bool HardwareMonitorLineCommand::Execute() {
     std::vector<unsigned char> title = byte_utils_.ReturnASCII(this->base_->GetTitle());

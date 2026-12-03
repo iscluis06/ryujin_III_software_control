@@ -13,7 +13,6 @@ SelectJpegCommand::SelectJpegCommand(std::shared_ptr<LibUsbWrapperBase> wrapper,
     this->SetEndpointIn(RyujinConstants::kHidDeviceIn);
     this->SetEndpointOut(RyujinConstants::kHidDeviceOut);
     this->SetTimeout(20);
-    this->ShouldReadBack(true);
 }
 
 std::string SelectJpegCommand::GetClassName() const { return "SelectJpegCommand"; }

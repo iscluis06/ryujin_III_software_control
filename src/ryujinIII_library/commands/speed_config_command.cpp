@@ -7,7 +7,6 @@ SpeedConfigCommand::SpeedConfigCommand(std::shared_ptr<LibUsbWrapperBase> wrappe
     BaseCommand(std::move(wrapper)) {
     this->SetEndpointOut(RyujinConstants::kHidDeviceOut);
     this->SetEndpointIn(RyujinConstants::kHidDeviceIn);
-    this->ShouldReadBack(true);
     this->speed1_ = pump_speed;
     this->speed2_ = fan_speed;
     device_selected_ = RyujinConstants::DeviceSelector::BOTH;
@@ -19,7 +18,6 @@ SpeedConfigCommand::SpeedConfigCommand(std::shared_ptr<LibUsbWrapperBase> wrappe
     this->SetEndpointIn(RyujinConstants::kHidDeviceIn);
     device_selected_ = device_selector;
     speed1_ = speed;
-    this->ShouldReadBack(true);
 }
 
 bool SpeedConfigCommand::Execute() {
@@ -28,7 +26,7 @@ bool SpeedConfigCommand::Execute() {
     if (device_selected_ == RyujinConstants::DeviceSelector::BOTH) {
         buffer[SpeedConfigCommand::kFanSpeedOffset_] = this->speed2_;
         buffer[SpeedConfigCommand::kPumpSpeedOffset_] = this->speed1_;
-    }else {
+    } else {
         std::shared_ptr<HardwareStatusStore> store = std::make_shared<HardwareStatusStore>();
         HardwareStatusCommand status_command(this->GetWrapper(), store);
         status_command.Execute();

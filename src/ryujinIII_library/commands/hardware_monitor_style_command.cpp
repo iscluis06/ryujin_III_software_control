@@ -11,6 +11,5 @@ HardwareMonitorStyleCommand::HardwareMonitorStyleCommand(std::shared_ptr<LibUsbW
     this->SetInstruction(buffer);
     this->SetEndpointIn(RyujinConstants::kHidDeviceIn);
     this->SetEndpointOut(RyujinConstants::kHidDeviceOut);
-    this->ShouldReadBack(true);
 }
 std::string HardwareMonitorStyleCommand::GetClassName() const { return "HardwareMonitorStyleCommand"; }

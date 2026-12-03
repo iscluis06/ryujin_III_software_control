@@ -5,7 +5,6 @@ TurnOffCommand::TurnOffCommand(std::shared_ptr<LibUsbWrapperBase> wrapper) : Bas
     this->SetInstruction(this->kTurnOff);
     this->SetEndpointOut(RyujinConstants::kHidDeviceOut);
     this->SetEndpointIn(RyujinConstants::kHidDeviceIn);
-    this->ShouldReadBack(true);
 }
 
 std::string TurnOffCommand::GetClassName() const { return "TurnOffCommand"; }

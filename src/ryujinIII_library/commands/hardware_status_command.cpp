@@ -8,7 +8,6 @@ HardwareStatusCommand::HardwareStatusCommand(std::shared_ptr<LibUsbWrapperBase> 
     this->SetInstruction(this->kStatusCommand_);
     this->SetEndpointOut(RyujinConstants::kHidDeviceOut);
     this->SetEndpointIn(RyujinConstants::kHidDeviceIn);
-    this->ShouldReadBack(true);
     this->SetCallBackFunction(std::bind(&HardwareStatusCommand::UpdateStore, this));
 }
 void HardwareStatusCommand::UpdateStore() {

@@ -7,7 +7,6 @@
 EndUploadCommand::EndUploadCommand(std::shared_ptr<LibUsbWrapperBase> wrapper) : BaseCommand(std::move(wrapper)) {
     this->SetInstruction(this->kEndUpload);
     this->SetTimeout(20);
-    this->ShouldReadBack(true);
     this->SetEndpointIn(RyujinConstants::kHidDeviceIn);
     this->SetEndpointOut(RyujinConstants::kHidDeviceOut);
     this->SetValidationMessage(this->kValidateResponse);

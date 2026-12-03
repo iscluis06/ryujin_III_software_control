@@ -7,7 +7,6 @@ DeleteCommand::DeleteCommand(std::shared_ptr<LibUsbWrapperBase> wrapper) : BaseC
     this->SetEndpointOut(RyujinConstants::kHidDeviceOut);
     this->SetEndpointIn(RyujinConstants::kHidDeviceIn);
     this->SetValidationMessage(this->kValidateResponse);
-    this->ShouldReadBack(true);
 }
 
 std::string DeleteCommand::GetClassName() const { return "DeleteCommand"; }

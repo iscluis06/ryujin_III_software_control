@@ -23,7 +23,7 @@ TEST_F(SlideShowJpegChainTest, ExecuteSuccessFirstTry) {
     EXPECT_CALL(*(mock.get()), FillArray).Times(6).WillRepeatedly(testing::Return(default_array));
     SlideShowJpegChain slide_show_jpeg_chain{mock, std::vector<int>{1, 2}};
 
-    EXPECT_CALL(*(mock.get()), SendInterrupt).Times(9).WillRepeatedly(testing::Return(true));
+    EXPECT_CALL(*(mock.get()), SendInterrupt).Times(12).WillRepeatedly(testing::Return(true));
 
     EXPECT_EQ(slide_show_jpeg_chain.Execute(), true);
 }
@@ -35,6 +35,9 @@ TEST_F(SlideShowJpegChainTest, ExecuteSuccessSecondTry) {
 
     EXPECT_CALL(*(mock.get()), SendInterrupt)
             .WillOnce(testing::Return(false))
+            .WillOnce(testing::Return(true))
+            .WillOnce(testing::Return(true))
+            .WillOnce(testing::Return(true))
             .WillOnce(testing::Return(true))
             .WillOnce(testing::Return(true))
             .WillOnce(testing::Return(true))
@@ -55,6 +58,9 @@ TEST_F(SlideShowJpegChainTest, ExecuteSuccessThirdTry) {
     EXPECT_CALL(*(mock.get()), SendInterrupt)
             .WillOnce(testing::Return(false))
             .WillOnce(testing::Return(false))
+            .WillOnce(testing::Return(true))
+            .WillOnce(testing::Return(true))
+            .WillOnce(testing::Return(true))
             .WillOnce(testing::Return(true))
             .WillOnce(testing::Return(true))
             .WillOnce(testing::Return(true))

@@ -4,7 +4,6 @@
 ClockModeCommand::ClockModeCommand(std::shared_ptr<LibUsbWrapperBase> base) : BaseCommand(std::move(base)) {
     this->SetEndpointIn(RyujinConstants::kHidDeviceIn);
     this->SetEndpointOut(RyujinConstants::kHidDeviceOut);
-    this->ShouldReadBack(true);
     this->current_time_ = std::time({});
     this->kInstruction[kHourIndex] = this->GetHourDecimalValue();
     this->kInstruction[kMinuteIndex] = this->GetMinuteDecimalValue();

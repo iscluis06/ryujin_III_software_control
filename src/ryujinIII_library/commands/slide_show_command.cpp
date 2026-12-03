@@ -3,7 +3,6 @@ SlideShowCommand::SlideShowCommand(std::shared_ptr<LibUsbWrapperBase> base, cons
     BaseCommand(std::move(base)) {
     this->SetEndpointIn(RyujinConstants::kHidDeviceIn);
     this->SetEndpointOut(RyujinConstants::kHidDeviceOut);
-    this->ShouldReadBack(true);
     int instruction_number = 0;
     for (int gif: gifs) {
         this->kDefaultGifCommand[this->kGifIndex] = gif;

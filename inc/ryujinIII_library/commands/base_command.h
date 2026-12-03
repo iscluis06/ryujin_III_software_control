@@ -75,12 +75,6 @@ public:
      */
     void SetValidationMessage(std::vector<unsigned char> validation_message);
     /**
-     * Sets the flag to read back from input endpoint not necessarily to validate the response back.
-     * @param read_back If true execute will read back from input endpoint after sending a message
-     * through output endpoint.
-     */
-    void ShouldReadBack(bool read_back);
-    /**
      * Returns the response back after reading from input endpoint.
      * @return The message returned by input endpoint.
      */
@@ -125,10 +119,6 @@ private:
      * Message to validate against the response from input endpoint transfer.
      */
     std::vector<unsigned char> validation_message_;
-    /**
-     * Flag to specify if a transfer against input endpoint should be performed after output
-     */
-    bool read_back_ = false;
     /**
      * Reference to save the repsonse back from input endpoint, by default all responses
      * from input are saved.

@@ -3,6 +3,5 @@ StartInstructionCommand::StartInstructionCommand(std::shared_ptr<LibUsbWrapperBa
     this->SetEndpointIn(RyujinConstants::kHidDeviceIn);
     this->SetEndpointOut(RyujinConstants::kHidDeviceOut);
     this->SetInstruction(kInstruction);
-    this->ShouldReadBack(true);
 }
 std::string StartInstructionCommand::GetClassName() const { return "StartInstructionCommand"; }

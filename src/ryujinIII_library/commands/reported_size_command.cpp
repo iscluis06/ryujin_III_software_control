@@ -15,7 +15,6 @@ ReportedSizeCommand::ReportedSizeCommand(std::shared_ptr<LibUsbWrapperBase> wrap
     buffer[5] = size[2];
     this->SetInstruction(buffer);
     this->SetTimeout(50);
-    this->ShouldReadBack(true);
     this->SetValidationMessage(this->kValidateResponse);
 }
 
