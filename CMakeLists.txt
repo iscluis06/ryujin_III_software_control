@@ -3,7 +3,7 @@ project(ryujinIII)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_MAJOR_VERSION 1)
-set(CMAKE_MINOR_VERSION 4)
+set(CMAKE_MINOR_VERSION 5)
 set(CMAKE_PATCH_VERSION 0)
 set(CMAKE_TWEAK_VERSION 0)
 set(CMAKE_PROJECT_VERSION ${CMAKE_MAJOR_VERSION}.${CMAKE_MINOR_VERSION}.${CMAKE_PATCH_VERSION}.${CMAKE_TWEAK_VERSION})
@@ -83,6 +83,7 @@ add_library(${PROJECT_NAME}_library
         src/ryujinIII_library/commands/slide_show_jpeg_chain.cpp
         src/ryujinIII_library/stores/memory_slots_store.cpp
         src/ryujinIII_library/utils/date_utils.cpp
+        src/ryujinIII_library/utils/safe_execute.cpp
         src/ryujinIII_library/commands/show_slots_command.cpp
         src/ryujinIII_library/commands/version_command.cpp
         src/ryujinIII_library/commands/load_jpeg_to_memory_command.cpp

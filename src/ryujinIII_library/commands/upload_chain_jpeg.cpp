@@ -10,6 +10,8 @@
 #include "ryujin/ryujin_device.h"
 #include "tools/magick_tool.h"
 
+#include <filesystem>
+#include <fstream>
 #include <iostream>
 
 #include "commands/select_memory_space_jpeg_command.h"
@@ -30,7 +32,21 @@ UploadChainJpeg::UploadChainJpeg(std::shared_ptr<TransformToolBase> transform_to
     this->index_ = memory_index;
     std::string gif_name = DateUtils::GetFullTimeStamp() + ".jpeg";
     std::string final_path = std::string(RyujinConstants::kRyujinPersistentDirectory) + "/" + gif_name;
-    transform_tool->Transform(path, final_path);
+    std::string temp_path = std::string(RyujinConstants::kTempDirectory) + "/" + gif_name;
+    if (transform_tool->Transform(path, temp_path)) {
+        std::ifstream file{temp_path};
+        file.seekg(0, file.end);
+        int size = file.tellg();
+        file.seekg(0, file.beg);
+        char *file_buffer = new char[size];
+        file.read(file_buffer, size);
+        file.close();
+        std::filesystem::remove(temp_path);
+        std::ofstream file_final_path(final_path);
+        file_final_path.write(file_buffer, size);
+        file_final_path.close();
+        delete[] file_buffer;
+    }
     this->file_tool_->SetPath(final_path);
     if (!file_tool->Initialize()) {
         std::cerr << "File not found " << std::endl;

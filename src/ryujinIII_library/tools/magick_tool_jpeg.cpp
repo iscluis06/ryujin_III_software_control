@@ -1,10 +1,14 @@
 #include "tools/magick_tool_jpeg.h"
 #include <filesystem>
+#include <vector>
 
-bool MagickToolJpeg::IsAvailable() { return std::system("magick --version > /dev/null") == 0; }
+#include "utils/safe_execute.h"
+
+bool MagickToolJpeg::IsAvailable() { return SafeExecute("magick", {"--version"}, true); }
 
 bool MagickToolJpeg::Transform(std::string file_path, std::string final_path) {
-    std::string magick_transform("magick " + file_path +
-                                 " -resize 320x240! -background white -remap netscape: " + final_path);
-    return std::system(magick_transform.c_str()) == 0;
+    std::string binary = "magick";
+    std::vector<std::string> args{file_path, "-resize", "320x240!",  "-background",
+                                  "white",   "-remap",  "netscape:", final_path};
+    return SafeExecute(binary, args);
 }

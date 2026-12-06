@@ -1,5 +1,7 @@
 #include "commands/upload_chain.h"
 
+#include <filesystem>
+
 #include "commands/default_gif_command.h"
 #include "commands/end_upload_command.h"
 #include "commands/reported_size_command.h"
@@ -11,6 +13,7 @@
 #include "ryujin/ryujin_device.h"
 #include "tools/magick_tool.h"
 
+#include <fstream>
 #include <iostream>
 
 #include "stores/memory_slots_store.h"
@@ -26,7 +29,21 @@ UploadChain::UploadChain(std::shared_ptr<TransformToolBase> transform_tool, std:
     }
     std::string gif_name = DateUtils::GetFullTimeStamp() + ".gif";
     std::string final_path = std::string(RyujinConstants::kRyujinPersistentDirectory) + "/" + gif_name;
-    transform_tool->Transform(path, final_path);
+    std::string temp_path = std::string(RyujinConstants::kTempDirectory) + "/" + gif_name;
+    if (transform_tool->Transform(path, temp_path)) {
+        std::ifstream file{temp_path};
+        file.seekg(0, file.end);
+        int size = file.tellg();
+        file.seekg(0, file.beg);
+        char *file_buffer = new char[size];
+        file.read(file_buffer, size);
+        file.close();
+        std::filesystem::remove(temp_path);
+        std::ofstream file_final_path(final_path);
+        file_final_path.write(file_buffer, size);
+        file_final_path.close();
+        delete[] file_buffer;
+    }
     file_tool_ = file_tool;
     file_tool_->SetPath(final_path);
     if (!file_tool_->Initialize()) {

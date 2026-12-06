@@ -2,14 +2,33 @@
 set -e
 case "$1" in
     configure)
-    touch /etc/udev/rules.d/01-ryujin.rules
-    echo "SUBSYSTEM==\"usb\", ATTRS{idVendor}==\"0b05\", ATTRS{idProduct}==\"1aa2\", TAG+=\"uaccess\", MODE=\"0666\"" > /etc/udev/rules.d/01-ryujin.rules
-    sudo udevadm control --reload-rules
-    sudo udevadm trigger
-    sudo mkdir /var/lib/ryujinIII
-    sudo chmod 755 /var/lib/ryujinIII
-    sudo touch /var/lib/ryujinIII/gif_array
-    sudo touch /var/lib/ryujinIII/jpeg_array
+
+    GROUP="ryujiniii"
+    STATE_DIR="/usr/lib/ryujinIII"
+    BIN_PATH="/usr/bin/ryujinIII"
+
+    if ! getent group "$GROUP" >/dev/null; then
+      addgroup --system "$GROUP"
+    fi
+
+    cat <<'EOF' > /etc/udev/rules.d/01-ryujin.rules
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1aa2", GROUP="ryujiniii", MODE="0660", TAG+="uaccess"
+EOF
+    udevadm control --reload-rules
+    udevadm trigger
+
+    mkdir -p "$STATE_DIR"
+    chown root:"$GROUP" "$STATE_DIR"
+    chmod 2770 "$STATE_DIR"
+
+    touch "$STATE_DIR/gif_array" "$STATE_DIR/jpeg_array"
+    chown root:"$GROUP" "$STATE_DIR/gif_array" "$STATE_DIR/jpeg_array"
+    chmod 0660 "$STATE_DIR/gif_array" "$STATE_DIR/jpeg_array"
+
+    if [ -e "$BIN_PATH" ]; then
+        dpkg-statoverride --remove "$BIN_PATH" 2>/dev/null || true
+        dpkg-statoverride --update --add root "$GROUP" 2755 "$BIN_PATH"
+    fi
     ;;
 
   abort-upgrade|abort-remove|abort-deconfigure)

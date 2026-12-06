@@ -73,7 +73,11 @@ struct RyujinConstants {
     /**
      * Default Ryujin persistent data directory
      */
-    inline static const std::string kRyujinPersistentDirectory = "/var/lib/ryujinIII";
+    inline static const std::string kRyujinPersistentDirectory = "/usr/lib/ryujinIII";
+    /**
+     * temporal directory reference
+     */
+    inline static const std::string kTempDirectory = "/tmp";
 };
 
 #endif // RYUJINIII_RYUJIN_CONSTANTS_H

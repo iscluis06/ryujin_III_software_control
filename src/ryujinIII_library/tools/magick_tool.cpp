@@ -1,12 +1,15 @@
 #include "tools/magick_tool.h"
 #include <filesystem>
+#include <vector>
 
-bool MagickTool::IsAvailable() { return std::system("magick --version > /dev/null") == 0; }
+#include "utils/safe_execute.h"
+
+bool MagickTool::IsAvailable() { return SafeExecute("magick", {"--version"}, true); }
 
 bool MagickTool::Transform(std::string file_path, std::string final_path) {
-    std::string magick_transform("magick " + file_path +
-                                 " -coalesce -dispose 1 -resize 320x240! -background black -dither "
-                                 "FloydSteinberg -remap netscape: -colors 64 " +
-                                 final_path);
-    return std::system(magick_transform.c_str()) == 0;
+    std::string binary = "magick";
+    std::vector<std::string> args{file_path,  "-coalesce",   "-dispose", "1",       "-resize",
+                                  "320x240!", "-background", "black",    "-dither", "FloydSteinberg",
+                                  "-remap",   "netscape:",   "-colors",  "64",      final_path};
+    return SafeExecute(binary, args);
 }
